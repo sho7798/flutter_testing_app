@@ -1,19 +1,32 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'dart:async';
 
-// Define the events
-abstract class CounterEvent {}
+class CounterBloc {
+  final StreamController<int> _controller = StreamController<int>();
+  int _counter = 0;
 
-class CounterIncrement extends CounterEvent {}
+  void increment() {
+    _counter++;
+    _controller.sink.add(_counter);
+  }
 
-class CounterDecrement extends CounterEvent {}
+  void decrement() {
+    if (_counter <= 0) {
+      return;
+    }
+    _counter--;
+    _controller.sink.add(_counter);
+  }
 
-class CounterReset extends CounterEvent {}
+  void reset() {
+    _counter = 0;
+    _controller.sink.add(_counter);
+  }
 
-// Define the Bloc
-class CounterBloc extends Bloc<CounterEvent, int> {
-  CounterBloc() : super(0) {
-    on<CounterIncrement>((event, emit) => emit(state + 1));
-    on<CounterDecrement>((event, emit) => emit(state - 1));
-    on<CounterReset>((event, emit) => emit(0));
+  Stream<int> getCounter() {
+    return _controller.stream;
+  }
+
+  void dispose() {
+    _controller.close();
   }
 }
