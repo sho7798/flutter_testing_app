@@ -1,23 +1,23 @@
 # testing_app
 
-A simple Flutter counter application demonstrating the BLoC pattern using `flutter_bloc`.
+A Flutter weather application that lets users search for cities and view current weather conditions, built with the BLoC pattern using `flutter_bloc`.
 
 ## Overview
 
-This app shows a counter screen with three buttons:
+The app has two main screens:
 
-- `Increment`: increases the counter value by 1
-- `Decrement`: decreases the counter value by 1
-- `Reset`: resets the counter value to 0
-
-The counter state is managed by `CounterBloc` in `lib/counter_bloc/counter_bloc.dart`.
+- **City Search** (`CitySearchPage`): search for a city by name using the [Open-Meteo geocoding API](https://geocoding-api.open-meteo.com)
+- **Weather Detail** (`WeatherDetailPage`): displays the current weather for the selected city using the [Open-Meteo forecast API](https://api.open-meteo.com)
 
 ## Features
 
-- Counter state managed with the BLoC pattern
-- Stateless UI in `lib/main.dart`
-- Unit tests for bloc behavior
-- Integration test for the full app flow
+- Feature-first folder structure under `lib/features/`
+- State management with BLoC (`CitySearchBloc`) and Cubit (`WeatherDetailCubit`)
+- Dependency injection with `get_it` (see `lib/features/locator/locator.dart`)
+- Networking with `dio` and `retrofit`
+- Code generation with `json_serializable` and `retrofit_generator` (run `dart run build_runner build --delete-conflicting-outputs` after changing models/services)
+- Unit tests for blocs/cubits, models, and API services
+- Widget test and integration test
 
 ## Getting Started
 
@@ -48,7 +48,7 @@ genhtml --version
 
 dart pub global activate coverage
 flutter test
-flutter test –coverage
+flutter test --coverage
 genhtml coverage/lcov.info -o coverage/html
 open coverage/html/index.html
 ```
@@ -62,10 +62,13 @@ flutter drive --driver=integration_test/driver.dart --target=integration_test/in
 
 ## Project Structure
 
-- `lib/main.dart`: app entry point and UI
-- `lib/counter_bloc/counter_bloc.dart`: BLoC implementation for counter events and state
-- `test/counter_bloc/counter_bloc_test.dart`: bloc unit tests
-- `integration_test/counter_integration_test.dart`: full app integration test
+- `lib/main.dart`: app entry point, service locator setup, and app providers
+- `lib/common/url_const.dart`: API base URLs and endpoint constants
+- `lib/features/locator/locator.dart`: `get_it` service locator registration
+- `lib/features/search/`: city search feature (bloc, data, ui)
+- `lib/features/weather_detail/`: weather detail feature (cubit, data, ui)
+- `test/`: unit tests for blocs, models, and services
+- `integration_test/`: app integration tests
 - `pubspec.yaml`: project dependencies and metadata
 
 ## Notes
